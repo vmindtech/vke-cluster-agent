@@ -98,5 +98,6 @@ func loadVKEConfig() VKEConfig {
 		VKEURL:                      viper.GetString("VKE_URL"),
 		ApplicationCredentialID:     viper.GetString("VKE_APPLICATION_CREDENTIAL_ID"),
 		ApplicationCredentialSecret: viper.GetString("VKE_APPLICATION_CREDENTIAL_SECRET"),
+		CACert:                      viper.GetString("VKE_CA_CERT"),
 	}
 }

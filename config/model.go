@@ -26,6 +26,7 @@ type VKEConfig struct {
 	ApplicationCredentialID     string
 	ApplicationCredentialSecret string
 	VKEURL                      string
+	CACert                      string
 }
 
 func (a AgentConfig) IsProductionEnv() bool {

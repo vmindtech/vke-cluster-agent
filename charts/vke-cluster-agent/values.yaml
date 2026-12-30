@@ -53,6 +53,12 @@ environments:
   VKE_IDENTITY_URL: "https://identity.domain.com"
   VKE_APPLICATION_CREDENTIAL_ID: 1
   VKE_APPLICATION_CREDENTIAL_SECRET: ""
+  # Optional: PEM encoded CA certificate(s) to trust in addition to the system CAs.
+  # Needed only when Keystone or the VKE API uses a certificate from a private CA.
+  # VKE_CA_CERT: |
+  #   -----BEGIN CERTIFICATE-----
+  #   ...
+  #   -----END CERTIFICATE-----
 
 namespace: kube-system
 

@@ -15,17 +15,16 @@ type IOpenstackService interface {
 }
 
 type openstackService struct {
+	tlsConfig *tls.Config
 }
 
-func NewOpenstackService() IOpenstackService {
-	return &openstackService{}
+func NewOpenstackService(tlsConfig *tls.Config) IOpenstackService {
+	return &openstackService{tlsConfig: tlsConfig}
 }
 
 func (o *openstackService) ValidateAndCreateSession(pjID, applicationCredentialID, applicationCredentialSecret, identityURL string) (*gophercloud.ProviderClient, error) {
 	tr := &http.Transport{
-		TLSClientConfig: &tls.Config{
-			InsecureSkipVerify: true,
-		},
+		TLSClientConfig:     o.tlsConfig,
 		TLSHandshakeTimeout: 30 * time.Second,
 		IdleConnTimeout:     90 * time.Second,
 	}

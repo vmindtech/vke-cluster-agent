@@ -22,10 +22,12 @@ type IVKEService interface {
 	UpdateCluster(clusterID string, token string, vkeURL string, cluster request.UpdateClusterRequest) error
 }
 
-type vkeService struct{}
+type vkeService struct {
+	tlsConfig *tls.Config
+}
 
-func NewVKEService() IVKEService {
-	return &vkeService{}
+func NewVKEService(tlsConfig *tls.Config) IVKEService {
+	return &vkeService{tlsConfig: tlsConfig}
 }
 
 func (v *vkeService) GetCluster(clusterID string, token string, vkeURL string) (*resource.VKEClusterResponse, error) {
@@ -39,9 +41,7 @@ func (v *vkeService) GetCluster(clusterID string, token string, vkeURL string) (
 	r.Header.Set("X-Auth-Token", token)
 
 	tr := &http.Transport{
-		TLSClientConfig: &tls.Config{
-			InsecureSkipVerify: true,
-		},
+		TLSClientConfig: v.tlsConfig,
 	}
 	client := &http.Client{Transport: tr}
 	resp, err := client.Do(r)
@@ -92,9 +92,7 @@ func (v *vkeService) UpdateKubeconfig(clusterID string, token string, vkeURL str
 	req.Header.Set("Content-Type", "application/json")
 
 	tr := &http.Transport{
-		TLSClientConfig: &tls.Config{
-			InsecureSkipVerify: true,
-		},
+		TLSClientConfig: v.tlsConfig,
 	}
 	client := &http.Client{Transport: tr}
 	resp, err := client.Do(req)
@@ -127,9 +125,7 @@ func (v *vkeService) UpdateCluster(clusterID string, token string, vkeURL string
 	req.Header.Set("Content-Type", "application/json")
 
 	tr := &http.Transport{
-		TLSClientConfig: &tls.Config{
-			InsecureSkipVerify: true,
-		},
+		TLSClientConfig: v.tlsConfig,
 	}
 	client := &http.Client{Transport: tr}
 	resp, err := client.Do(req)

@@ -44,7 +44,14 @@ func main() {
 		os.Exit(1)
 	}
 
-	appService := di.InitAppService(k8sClient, k8sConfig)
+	appService, err := di.InitAppService(k8sClient, k8sConfig)
+	if err != nil {
+		klog.ErrorS(err, "Failed to initialize app service",
+			"cluster_id", clID,
+			"component", "startup")
+		os.Exit(1)
+	}
+
 	var lastHandledExpireDate time.Time
 
 	for {
